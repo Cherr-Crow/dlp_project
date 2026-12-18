@@ -6,7 +6,6 @@ SECRET_TYPES = {"SECRET", "FINANCIAL_DATA", "NDA_MARKER"}
 
 
 def _secret_probability(text: str) -> float:
-    """Достаёт вероятность класса '1' из обученного классификатора."""
     try:
         import joblib
         import secret_classifier
@@ -20,7 +19,6 @@ def _secret_probability(text: str) -> float:
 
 
 def unique_and_sorted(findings: list[dict]) -> list[dict]:
-    """Убирает пересечения сущностей одного типа, сортирует по start."""
     by_type: dict[str, list[dict]] = {}
     for f in findings:
         by_type.setdefault(f["type"], []).append(f)
@@ -49,9 +47,7 @@ def analyze(text: str, threshold: float = 0.55) -> dict:
 
     prob = _secret_probability(text)
     is_secret = prob >= threshold
-
-    # Если классификатор сработал и regex ничего специфичного не нашёл —
-    # добавляем «флаг» SECRET на весь текст.
+    
     if is_secret and not any(f["type"] in SECRET_TYPES for f in findings):
         findings.append({
             "type": "SECRET",
