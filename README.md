@@ -62,10 +62,6 @@ curl http://localhost:5000/
 Анализ текста:
 curl -X POST http://localhost:5000/analyze -H "Content-Type: application/json" -d "{\"text\": \"Гриф: Коммерческая тайна. ИНН 7707083893, паспорт 45 06 123456.\"}"
 
-### 7. Swagger-документация
-
-http://localhost:5000/docs
-
 ## Запуск через Docker
 
 Сборка образа:
